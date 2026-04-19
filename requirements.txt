@@ -1,0 +1,10 @@
+fastapi
+uvicorn[standard]
+scikit-learn
+joblib
+requests
+beautifulsoup4
+python-dotenv
+openai
+pydantic
+numpy

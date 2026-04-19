@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AI-powered cross-platform misinformation detection system with explainable AI analysis">
+  <title>Cross Platform Misinformation Detection System</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <!-- ── Sidebar ──────────────────────────────────────────────────────── -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <h2>🛡️ MisInfo Detector</h2>
+      <div class="brand-sub">Cross-Platform Intelligence</div>
+    </div>
+    <ul class="sidebar-nav">
+      <li><a href="#" class="active" data-page="dashboard" onclick="showPage('dashboard')">
+        <span class="nav-icon">📊</span> Dashboard
+      </a></li>
+      <li><a href="#" data-page="analyzer" onclick="showPage('analyzer')">
+        <span class="nav-icon">🔍</span> Analyzer
+      </a></li>
+      <li><a href="#" data-page="history" onclick="showPage('history')">
+        <span class="nav-icon">📋</span> History
+      </a></li>
+    </ul>
+    <div class="sidebar-footer">© 2026 Cross Platform MisInfo Detection</div>
+  </aside>
+
+  <!-- ── Main Content ─────────────────────────────────────────────────── -->
+  <main class="main">
+
+    <!-- ═══════════════════ DASHBOARD PAGE ═══════════════════════════── -->
+    <div id="page-dashboard" class="page active">
+      <div class="page-header">
+        <h1>Dashboard</h1>
+        <p>Real-time overview of misinformation detection across platforms</p>
+      </div>
+
+      <!-- Stat Cards -->
+      <div class="stat-grid">
+        <div class="stat-card accent-blue animate-in">
+          <div class="stat-icon">📰</div>
+          <div class="stat-value" id="stat-total">0</div>
+          <div class="stat-label">Total Analyzed</div>
+        </div>
+        <div class="stat-card accent-red animate-in">
+          <div class="stat-icon">⚠️</div>
+          <div class="stat-value" id="stat-misinfo">0</div>
+          <div class="stat-label">Misinformation Detected</div>
+        </div>
+        <div class="stat-card accent-green animate-in">
+          <div class="stat-icon">✅</div>
+          <div class="stat-value" id="stat-trusted">0</div>
+          <div class="stat-label">Trusted Content</div>
+        </div>
+        <div class="stat-card accent-purple animate-in">
+          <div class="stat-icon">📈</div>
+          <div class="stat-value" id="stat-rate">0%</div>
+          <div class="stat-label">Trust Rate</div>
+        </div>
+      </div>
+
+      <!-- Charts -->
+      <div class="charts-grid">
+        <div class="chart-card">
+          <h3>Detection Ratio</h3>
+          <canvas id="dashboard-pie"></canvas>
+        </div>
+        <div class="chart-card">
+          <h3>Platform Breakdown</h3>
+          <canvas id="dashboard-bar"></canvas>
+        </div>
+      </div>
+
+      <!-- Recent Activity -->
+      <div class="activity-card">
+        <h3>Recent Activity</h3>
+        <div id="recent-activity">
+          <div class="empty-state">
+            <div class="empty-icon">📭</div>
+            <p>No analyses yet. Head to the Analyzer to get started.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════ ANALYZER PAGE ════════════════════════════── -->
+    <div id="page-analyzer" class="page">
+      <div class="page-header">
+        <h1>Content Analyzer</h1>
+        <p>Paste a social media post or URL to analyze for misinformation</p>
+      </div>
+
+      <!-- Input Section -->
+      <div class="analyze-section">
+        <h3>🔎 Analyze Social Media Post</h3>
+        <div class="input-group">
+          <label for="post-input">Post Content or URL</label>
+          <textarea id="post-input" placeholder="Paste a social media post, article text, or URL here…"></textarea>
+        </div>
+        <div class="input-group">
+          <label for="platform-select">Source Platform</label>
+          <select id="platform-select">
+            <option value="">Select Platform</option>
+            <option value="Twitter">Twitter / X</option>
+            <option value="Facebook">Facebook</option>
+            <option value="Instagram">Instagram</option>
+            <option value="YouTube">YouTube</option>
+          </select>
+        </div>
+        <button class="btn-analyze" id="analyze-btn" onclick="analyze()">
+          <span>🚀</span> Analyze with AI
+        </button>
+        <div class="loader-bar" id="loader-bar"></div>
+      </div>
+
+      <!-- Results Section -->
+      <div class="result-section" id="result-section">
+
+        <!-- URL Badge -->
+        <div class="url-badge" id="url-badge" style="display:none;">🔗 URL Detected</div>
+
+        <!-- Verdict Card -->
+        <div class="verdict-card" id="verdict-card">
+          <div class="verdict-header">
+            <div class="verdict-icon" id="verdict-icon">✅</div>
+            <div class="verdict-info">
+              <h2 id="verdict-title">Trusted</h2>
+              <div class="verdict-sub" id="verdict-sub">Analysis complete</div>
+            </div>
+          </div>
+
+          <!-- Confidence Gauge -->
+          <div class="confidence-section">
+            <div class="confidence-gauge">
+              <svg width="90" height="90" viewBox="0 0 90 90">
+                <circle cx="45" cy="45" r="38" stroke="rgba(255,255,255,0.06)" stroke-width="6" fill="none"/>
+                <circle id="gauge-circle" cx="45" cy="45" r="38" stroke-width="6" fill="none"
+                  stroke-linecap="round" stroke-dasharray="238.76" stroke-dashoffset="238.76"
+                  style="transition: stroke-dashoffset 1s ease;"/>
+              </svg>
+              <div class="gauge-value" id="gauge-value">0%</div>
+            </div>
+            <div class="confidence-details">
+              <h4>Misinformation Percentile</h4>
+              <p id="confidence-desc">The AI model's percentile ranking indicator</p>
+            </div>
+          </div>
+
+          <div class="risk-badge" id="risk-badge">● Low Risk</div>
+        </div>
+
+        <!-- Analyzed Text Preview -->
+        <div class="explanation-card" id="analyzed-text-card" style="display:none;">
+          <h3>📄 Analyzed Content</h3>
+          <div class="explanation-summary" id="analyzed-text-preview"></div>
+        </div>
+
+        <!-- Explanation Card -->
+        <div class="explanation-card">
+          <h3>🔬 Explainable AI Analysis</h3>
+          <div class="explanation-summary" id="explanation-summary">
+            Awaiting analysis…
+          </div>
+          <h3 style="margin-top:20px;">📌 Key Indicators</h3>
+          <ul class="indicators-list" id="indicators-list"></ul>
+          <h3 style="margin-top:20px;">💡 Recommendation</h3>
+          <div class="recommendation-box" id="recommendation-text">
+            Submit content above to receive a recommendation.
+          </div>
+        </div>
+
+        <!-- Analysis Breakdown Radar Chart -->
+        <div class="analysis-chart-card">
+          <h3>📊 Analysis Breakdown</h3>
+          <canvas id="radar-chart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════ HISTORY PAGE ═════════════════════════════── -->
+    <div id="page-history" class="page">
+      <div class="page-header">
+        <h1>Analysis History</h1>
+        <p>Browse and filter all past misinformation analyses</p>
+      </div>
+
+      <!-- Filters -->
+      <div class="history-filters">
+        <input type="text" id="filter-search" placeholder="🔍  Search content…" oninput="debounceHistory()">
+        <select id="filter-platform" onchange="loadHistory()">
+          <option value="All">All Platforms</option>
+          <option value="Twitter">Twitter / X</option>
+          <option value="Facebook">Facebook</option>
+          <option value="Instagram">Instagram</option>
+          <option value="YouTube">YouTube</option>
+        </select>
+        <select id="filter-status" onchange="loadHistory()">
+          <option value="All">All Statuses</option>
+          <option value="Trusted">Trusted</option>
+          <option value="Misinformation">Misinformation</option>
+        </select>
+      </div>
+
+      <!-- Table -->
+      <div class="history-table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Content</th>
+              <th>Platform</th>
+              <th>Status</th>
+              <th>Percentile</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody id="history-body">
+            <tr>
+              <td colspan="5">
+                <div class="empty-state">
+                  <div class="empty-icon">📭</div>
+                  <p>No analysis records yet.</p>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ── Toast Notification ───────────────────────────────────────────── -->
+  <div class="toast" id="toast"></div>
+
+  <!-- ══════════════════════════════════════════════════════════════════ -->
+  <!-- ── JavaScript ─────────────────────────────────────────────────── -->
+  <!-- ══════════════════════════════════════════════════════════════════ -->
+  <script>
+    const API = 'http://localhost:8000';
+
+    /* ── Chart.js Global Defaults (dark theme) ────────────────────────── */
+    Chart.defaults.color = '#8b949e';
+    Chart.defaults.borderColor = 'rgba(255,255,255,0.06)';
+    Chart.defaults.font.family = "'Inter', sans-serif";
+
+    /* ── Chart Instances ──────────────────────────────────────────────── */
+    let dashPie = null;
+    let dashBar = null;
+    let radarChart = null;
+
+    /* ── SPA Routing ──────────────────────────────────────────────────── */
+    function showPage(page) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById('page-' + page).classList.add('active');
+      document.querySelectorAll('.sidebar-nav a').forEach(a => a.classList.remove('active'));
+      const link = document.querySelector(`[data-page="${page}"]`);
+      if (link) link.classList.add('active');
+
+      if (page === 'dashboard') loadDashboard();
+      if (page === 'history') loadHistory();
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════
+       DASHBOARD
+       ═══════════════════════════════════════════════════════════════════ */
+    function initDashboardCharts() {
+      if (dashPie) return;
+
+      dashPie = new Chart(document.getElementById('dashboard-pie'), {
+        type: 'doughnut',
+        data: {
+          labels: ['Trusted', 'Misinformation'],
+          datasets: [{
+            data: [0, 0],
+            backgroundColor: ['#3fb950', '#f85149'],
+            borderWidth: 0,
+            hoverOffset: 8
+          }]
+        },
+        options: {
+          responsive: true,
+          cutout: '65%',
+          plugins: {
+            legend: { position: 'bottom', labels: { padding: 20, usePointStyle: true, pointStyle: 'circle' } }
+          }
+        }
+      });
+
+      dashBar = new Chart(document.getElementById('dashboard-bar'), {
+        type: 'bar',
+        data: {
+          labels: [],
+          datasets: [{
+            label: 'Analyses',
+            data: [],
+            backgroundColor: ['#58a6ff', '#bc8cff', '#f778ba', '#d29922'],
+            borderRadius: 6,
+            borderSkipped: false,
+            maxBarThickness: 48
+          }]
+        },
+        options: {
+          responsive: true,
+          plugins: {
+            legend: { display: false }
+          },
+          scales: {
+            y: { beginAtZero: true, ticks: { stepSize: 1 }, grid: { color: 'rgba(255,255,255,0.04)' } },
+            x: { grid: { display: false } }
+          }
+        }
+      });
+    }
+
+    async function loadDashboard() {
+      initDashboardCharts();
+      try {
+        const res = await fetch(API + '/dashboard');
+        const d = await res.json();
+
+        animateCounter('stat-total', d.total);
+        animateCounter('stat-misinfo', d.misinformation);
+        animateCounter('stat-trusted', d.trusted);
+        document.getElementById('stat-rate').textContent = d.trust_rate + '%';
+
+        dashPie.data.datasets[0].data = [d.trusted, d.misinformation];
+        dashPie.update();
+
+        const platforms = d.platforms || {};
+        dashBar.data.labels = Object.keys(platforms);
+        dashBar.data.datasets[0].data = Object.values(platforms);
+        dashBar.update();
+
+        renderRecentActivity(d.recent || []);
+      } catch (e) {
+        console.error('Dashboard load error', e);
+      }
+    }
+
+    function animateCounter(id, target) {
+      const el = document.getElementById(id);
+      const duration = 800;
+      const start = parseInt(el.textContent) || 0;
+      const diff = target - start;
+      if (diff === 0) { el.textContent = target; return; }
+      const startTime = performance.now();
+      function step(now) {
+        const progress = Math.min((now - startTime) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = Math.round(start + diff * eased);
+        if (progress < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+
+    function renderRecentActivity(records) {
+      const container = document.getElementById('recent-activity');
+      if (!records.length) {
+        container.innerHTML = '<div class="empty-state"><div class="empty-icon">📭</div><p>No analyses yet. Head to the Analyzer to get started.</p></div>';
+        return;
+      }
+      container.innerHTML = records.map(r => {
+        const isMisinfo = r.status === 'Misinformation';
+        const cls = isMisinfo ? 'misinfo' : 'trusted';
+        const icon = isMisinfo ? '⚠️' : '✅';
+        const preview = (r.text || '').substring(0, 60) + ((r.text || '').length > 60 ? '…' : '');
+        return `
+          <div class="activity-item">
+            <div class="activity-badge ${cls}">${icon}</div>
+            <div class="activity-text">
+              <div class="activity-title">${escapeHtml(preview)}</div>
+              <div class="activity-meta">${r.platform || 'Unknown'} · ${formatDate(r.timestamp)}</div>
+            </div>
+            <span class="activity-status ${cls}">${r.status}</span>
+          </div>`;
+      }).join('');
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════
+       ANALYZER
+       ═══════════════════════════════════════════════════════════════════ */
+    async function analyze() {
+      const text = document.getElementById('post-input').value.trim();
+      const platform = document.getElementById('platform-select').value;
+
+      if (!text) { showToast('Please enter content to analyze', 'error'); return; }
+      if (!platform) { showToast('Please select a platform', 'error'); return; }
+
+      const btn = document.getElementById('analyze-btn');
+      btn.classList.add('loading');
+      document.getElementById('loader-bar').classList.add('active');
+      document.getElementById('result-section').classList.remove('visible');
+
+      try {
+        const res = await fetch(API + '/analyze', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ text, platform })
+        });
+
+        const data = await res.json();
+
+        btn.classList.remove('loading');
+        document.getElementById('loader-bar').classList.remove('active');
+
+        if (!res.ok) {
+          const msg = data.detail || 'Server error. Please try again.';
+          showToast(msg, 'error');
+          return;
+        }
+
+        renderResults(data, text, platform);
+        showToast('Analysis complete!', 'success');
+      } catch (err) {
+        btn.classList.remove('loading');
+        document.getElementById('loader-bar').classList.remove('active');
+        showToast('Cannot reach the backend. Is the server running?', 'error');
+        console.error('Fetch error:', err);
+      }
+    }
+
+    function renderResults(data, text, platform) {
+      const section = document.getElementById('result-section');
+      const isMisinfo = (data.status || '').toLowerCase().includes('misinformation');
+      const cls = isMisinfo ? 'misinfo' : 'trusted';
+
+      /* Verdict */
+      const verdict = document.getElementById('verdict-card');
+      verdict.className = 'verdict-card ' + cls;
+      document.getElementById('verdict-icon').textContent = isMisinfo ? '⚠️' : '✅';
+      document.getElementById('verdict-title').textContent = data.status;
+      document.getElementById('verdict-sub').textContent =
+        `Analyzed from ${platform} · ${new Date().toLocaleString()}`;
+
+      /* Confidence Gauge */
+      const conf = data.confidence || 0;
+      const circle = document.getElementById('gauge-circle');
+      const circumference = 2 * Math.PI * 38;
+      circle.style.stroke = isMisinfo ? '#f85149' : '#3fb950';
+      setTimeout(() => {
+        circle.style.strokeDashoffset = circumference - (conf / 100) * circumference;
+      }, 100);
+      document.getElementById('gauge-value').textContent = conf + '%';
+      document.getElementById('confidence-desc').textContent =
+        conf >= 80 ? 'High severity percentile ranking'
+        : conf >= 60 ? 'Moderate percentile — consider cross-checking'
+        : 'Low percentile — minimal misinformation signals detected';
+
+      /* Risk Badge */
+      const risk = (data.explanation && data.explanation.risk_level) || 'Medium';
+      const badge = document.getElementById('risk-badge');
+      badge.className = 'risk-badge ' + risk.toLowerCase();
+      badge.textContent = '● ' + risk + ' Risk';
+
+      /* URL Badge */
+      const urlBadge = document.getElementById('url-badge');
+      if (data.url_detected) {
+        urlBadge.style.display = 'inline-flex';
+        if (data.url_skipped) {
+          urlBadge.textContent = '🔗 URL Detected (social platform — analysed as text): ' + data.url_detected;
+        } else if (data.scraped) {
+          urlBadge.textContent = '🔗 URL Detected & Scraped: ' + data.url_detected;
+        } else {
+          urlBadge.textContent = '🔗 URL Detected (page unavailable — analysed as text): ' + data.url_detected;
+        }
+      } else {
+        urlBadge.style.display = 'none';
+      }
+
+      /* Analyzed Text Preview */
+      const textCard = document.getElementById('analyzed-text-card');
+      if (data.analysis_text && data.analysis_text !== text) {
+        textCard.style.display = 'block';
+        document.getElementById('analyzed-text-preview').textContent =
+          data.analysis_text.substring(0, 600) + (data.analysis_text.length > 600 ? '…' : '');
+      } else {
+        textCard.style.display = 'none';
+      }
+
+      /* Explanation */
+      const expl = data.explanation || {};
+      document.getElementById('explanation-summary').textContent =
+        expl.summary || 'No detailed explanation available.';
+
+      const indList = document.getElementById('indicators-list');
+      indList.innerHTML = '';
+      (expl.indicators || []).forEach(ind => {
+        const li = document.createElement('li');
+        li.innerHTML = '<span class="indicator-dot"></span>' + escapeHtml(ind);
+        indList.appendChild(li);
+      });
+
+      document.getElementById('recommendation-text').textContent =
+        expl.recommendation || 'Always cross-reference information with multiple credible sources.';
+
+      /* Radar Chart — Analysis Breakdown */
+      const factors = data.factors || {
+        language: 50, source_credibility: 50,
+        emotional_tone: 50, pattern_match: 50, content_verification: 50
+      };
+      renderRadarChart(factors, isMisinfo);
+
+      /* Show results with animation */
+      section.classList.add('visible');
+      setTimeout(() => section.scrollIntoView({ behavior: 'smooth', block: 'start' }), 200);
+    }
+
+    function renderRadarChart(factors, isMisinfo) {
+      const ctx = document.getElementById('radar-chart');
+      if (radarChart) radarChart.destroy();
+
+      const color = isMisinfo ? 'rgba(248,81,73,' : 'rgba(63,185,80,';
+
+      radarChart = new Chart(ctx, {
+        type: 'radar',
+        data: {
+          labels: ['Sensational Language', 'Source Credibility', 'Emotional Tone', 'Pattern Match', 'Factual Evidence'],
+          datasets: [{
+            label: 'Analysis Score',
+            data: [
+              factors.language || 0,
+              factors.source_credibility || 0,
+              factors.emotional_tone || 0,
+              factors.pattern_match || 0,
+              factors.content_verification || 0
+            ],
+            backgroundColor: color + '0.15)',
+            borderColor: color + '0.8)',
+            borderWidth: 2,
+            pointBackgroundColor: color + '1)',
+            pointRadius: 5,
+            pointHoverRadius: 7
+          }]
+        },
+        options: {
+          responsive: true,
+          scales: {
+            r: {
+              beginAtZero: true,
+              max: 100,
+              ticks: { stepSize: 20, display: false },
+              grid: { color: 'rgba(255,255,255,0.06)' },
+              angleLines: { color: 'rgba(255,255,255,0.06)' },
+              pointLabels: { font: { size: 12 }, color: '#8b949e' }
+            }
+          },
+          plugins: {
+            legend: { display: false }
+          }
+        }
+      });
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════
+       HISTORY
+       ═══════════════════════════════════════════════════════════════════ */
+    let historyDebounce = null;
+    function debounceHistory() {
+      clearTimeout(historyDebounce);
+      historyDebounce = setTimeout(loadHistory, 400);
+    }
+
+    async function loadHistory() {
+      const platform = document.getElementById('filter-platform').value;
+      const status = document.getElementById('filter-status').value;
+      const search = document.getElementById('filter-search').value;
+
+      let url = API + '/history?limit=100';
+      if (platform && platform !== 'All') url += '&platform=' + encodeURIComponent(platform);
+      if (status && status !== 'All') url += '&status=' + encodeURIComponent(status);
+      if (search) url += '&search=' + encodeURIComponent(search);
+
+      try {
+        const res = await fetch(url);
+        const records = await res.json();
+        renderHistoryTable(records);
+      } catch (e) {
+        console.error('History load error', e);
+      }
+    }
+
+    function renderHistoryTable(records) {
+      const tbody = document.getElementById('history-body');
+
+      if (!records.length) {
+        tbody.innerHTML = `<tr><td colspan="5"><div class="empty-state"><div class="empty-icon">📭</div><p>No records match your filters.</p></div></td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = records.map((r, i) => {
+        const isMisinfo = r.status === 'Misinformation';
+        const cls = isMisinfo ? 'misinfo' : 'trusted';
+        const conf = r.confidence || 0;
+        const confCls = conf >= 75 ? 'high' : conf >= 50 ? 'medium' : 'low';
+        const preview = (r.text || '').substring(0, 80) + ((r.text || '').length > 80 ? '…' : '');
+
+        /* Explanation details for expanded row */
+        const expl = r.explanation || {};
+        const summary = typeof expl === 'string' ? expl : (expl.summary || '');
+        const indicators = (typeof expl === 'object' && expl.indicators) ? expl.indicators : [];
+        const recommendation = (typeof expl === 'object' && expl.recommendation) ? expl.recommendation : '';
+
+        return `
+          <tr onclick="toggleExpand(${i})" title="Click to expand details">
+            <td>${escapeHtml(preview)}</td>
+            <td><span class="platform-tag">${r.platform || 'Unknown'}</span></td>
+            <td><span class="status-pill ${cls}">${isMisinfo ? '⚠️' : '✅'} ${r.status}</span></td>
+            <td>
+              <div class="confidence-bar-cell">
+                <div class="confidence-mini-bar"><div class="fill ${confCls}" style="width:${conf}%"></div></div>
+                <span>${conf}%</span>
+              </div>
+            </td>
+            <td>${formatDate(r.timestamp)}</td>
+          </tr>
+          <tr class="expanded-row" id="expand-${i}">
+            <td colspan="5">
+              <div class="expanded-content">
+                <p><span class="exp-label">Summary:</span> ${escapeHtml(summary)}</p>
+                ${indicators.length ? '<p><span class="exp-label">Indicators:</span> ' + indicators.map(x => escapeHtml(x)).join(' · ') + '</p>' : ''}
+                ${recommendation ? '<p><span class="exp-label">Recommendation:</span> ' + escapeHtml(recommendation) + '</p>' : ''}
+                ${r.url ? '<p><span class="exp-label">URL:</span> <a href="' + escapeHtml(r.url) + '" target="_blank" style="color:var(--accent-cyan)">' + escapeHtml(r.url) + '</a></p>' : ''}
+              </div>
+            </td>
+          </tr>`;
+      }).join('');
+    }
+
+    function toggleExpand(i) {
+      const row = document.getElementById('expand-' + i);
+      if (row) row.classList.toggle('visible');
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════
+       UTILITIES
+       ═══════════════════════════════════════════════════════════════════ */
+    function showToast(msg, type) {
+      const toast = document.getElementById('toast');
+      toast.textContent = (type === 'error' ? '❌ ' : '✅ ') + msg;
+      toast.className = 'toast show ' + type;
+      setTimeout(() => toast.classList.remove('show'), 3500);
+    }
+
+    function formatDate(iso) {
+      if (!iso) return '—';
+      const d = new Date(iso);
+      return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+        + ' ' + d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    /* ── Init ──────────────────────────────────────────────────────────── */
+    loadDashboard();
+  </script>
+
+</body>
+</html>
