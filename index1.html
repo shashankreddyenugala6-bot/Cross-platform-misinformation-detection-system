@@ -241,7 +241,9 @@
   <!-- ── JavaScript ─────────────────────────────────────────────────── -->
   <!-- ══════════════════════════════════════════════════════════════════ -->
   <script>
-    const API = 'http://localhost:8000';
+    const API = window.location.origin === 'null' || window.location.hostname === 'localhost'
+      ? 'http://localhost:8000'
+      : '';
 
     /* ── Chart.js Global Defaults (dark theme) ────────────────────────── */
     Chart.defaults.color = '#8b949e';
